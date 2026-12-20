@@ -56,6 +56,12 @@ namespace AudioStreamCleanup
             txtThreads.TextChanged += new EventHandler(txtThreads_TextChanged);
             Label1 = new Label();
             Label2 = new Label();
+            lblLanguage = new Label();
+            cmbLanguage = new ComboBox();
+            cmbLanguage.TextChanged += new EventHandler(cmbLanguage_TextChanged);
+            chkSkipWriteFailure = new CheckBox();
+            chkSkipWriteFailure.CheckedChanged += new EventHandler(chkSkipWriteFailure_CheckedChanged);
+            gbxMedia.Resize += new EventHandler(gbxMedia_Resize);
             SuspendLayout();
             // 
             // btnScan
@@ -176,12 +182,41 @@ namespace AudioStreamCleanup
             Label2.Size = new Size(35, 15);
             Label2.TabIndex = 12;
             Label2.Text = "Path:";
-            // 
+            //
+            // lblLanguage
+            //
+            lblLanguage.AutoSize = true;
+            lblLanguage.Location = new Point(160, 42);
+            lblLanguage.Name = "lblLanguage";
+            lblLanguage.Size = new Size(105, 15);
+            lblLanguage.TabIndex = 13;
+            lblLanguage.Text = "Preferred Language:";
+            //
+            // cmbLanguage
+            //
+            cmbLanguage.Location = new Point(268, 39);
+            cmbLanguage.Name = "cmbLanguage";
+            cmbLanguage.Size = new Size(200, 21);
+            cmbLanguage.TabIndex = 14;
+            //
+            // chkSkipWriteFailure
+            //
+            chkSkipWriteFailure.AutoSize = true;
+            chkSkipWriteFailure.Location = new Point(480, 41);
+            chkSkipWriteFailure.Name = "chkSkipWriteFailure";
+            chkSkipWriteFailure.Size = new Size(220, 17);
+            chkSkipWriteFailure.TabIndex = 15;
+            chkSkipWriteFailure.Text = "Skip file on write failure (no prompt)";
+            chkSkipWriteFailure.UseVisualStyleBackColor = true;
+            //
             // Form1
             // 
             AutoScaleDimensions = new SizeF(6.0f, 13.0f);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1537, 173);
+            Controls.Add(chkSkipWriteFailure);
+            Controls.Add(cmbLanguage);
+            Controls.Add(lblLanguage);
             Controls.Add(Label2);
             Controls.Add(Label1);
             Controls.Add(txtThreads);
@@ -218,5 +253,8 @@ namespace AudioStreamCleanup
         internal TextBox txtThreads;
         internal Label Label1;
         internal Label Label2;
+        internal Label lblLanguage;
+        internal ComboBox cmbLanguage;
+        internal CheckBox chkSkipWriteFailure;
     }
 }
